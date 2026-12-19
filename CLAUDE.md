@@ -1,6 +1,6 @@
 # SO-ARM101
 
-A learning project and stepping stone toward a robotics career. It's stage 2 of a longer roadmap: drawing robot → **robot arm** → SLAM rover → quadruped.
+A learning project and portfolio piece for a robotics career. Roadmap: **SO-ARM101** (now) → **LeKiwi** (the SO-101 arm on a mobile base driven by a Raspberry Pi 5). The repo is private for now and will be made public, so keep it portfolio-ready.
 
 ## Goal
 Build an SO-ARM101 (leader + follower) with a wrist camera that:
@@ -13,14 +13,18 @@ A URDF of the arm will be simulated in Isaac Lab.
 
 ## Hardware
 - SO-ARM101 kit (Feetech STS3215 servos), printed on a Bambu Lab X2D
-- Laptop: Lenovo Legion 5 Pro, RTX 3070 Laptop (8 GB VRAM), Windows 11
-- Also on hand: Raspberry Pi 4 (8 GB) and a Pi camera
+- Cameras:
+  - Logitech C922 Pro Stream (top-down view)
+  - InnoMaker 1080p USB UVC camera (121° wide angle, built-in mic), planned as the wrist camera
+- Laptop: Lenovo Legion 5 Pro, RTX 3070 Laptop (8 GB VRAM), dual boot Windows 11 / Linux. The repo is cloned on both and synced through GitHub.
+- Raspberry Pi 5 (8 GB), for LeKiwi
 
 ## Upstream references
 - LeRobot: https://github.com/huggingface/lerobot
 - TheRobotStudio SO-ARM100/101 (STLs, BOM): https://github.com/TheRobotStudio/SO-ARM100
 - Seeed Studio wiki (assembly, servo setup)
 - Isaac Lab: https://github.com/isaac-sim/IsaacLab
+- LeKiwi: https://github.com/SIGRobotics-UIUC/LeKiwi
 
 ## Conventions
 - LeRobot is a **dependency**. Don't copy its source into this repo. Put our own code in `src/so_arm/` and entry points in `scripts/`.
@@ -28,7 +32,9 @@ A URDF of the arm will be simulated in Isaac Lab.
 - Datasets, checkpoints, outputs and wandb runs stay out of git (they go to the HF Hub or local storage).
 - Back up calibration JSONs to `calibration/` after every recalibration (LeRobot keeps them in `~/.cache/huggingface/lerobot/calibration`).
 - Record decisions and setup gotchas in `docs/` with dates.
-- Create a folder when its first real file appears, not before.
+- Create a folder when its first real file appears, not before (the planned layout is in README.md).
+- Environments: a conda env called `lerobot` for LeRobot work and a separate one for Isaac Lab. Never install into `base`.
+- Line endings are LF (see `.gitattributes`). Code must work on both Windows and Linux, so use `pathlib` and don't hardcode serial ports.
 
 ## Project notes
 The planning notes live in the Obsidian vault, at a local path:
