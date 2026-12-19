@@ -15,8 +15,12 @@ Check the gear ratios against your kit and the LeRobot SO-101 docs. The leader a
 | 5  | wrist_roll    | 1/345    | 1/147  |
 | 6  | gripper       | 1/345    | 1/147  |
 
-- Follower servo voltage: 7.4 V or 12 V (check before connecting the power supply)
-- Follower port (Windows / Linux):
+- Kit: Seeed AI Arm Servo Motor Kit Pro
+  - Follower: 12 V servos, powered by the **12 V** supply
+  - Leader: 7.4 V servos, powered by the **5 V** supply
+- Driver board: Seeed Studio Bus Servo Driver Board for XIAO v1.0. USB mode needs the front 2-pin jumper cap on and the back solder bridge closed. No XIAO module is plugged in.
+- The two 3-pin connectors on each servo are equivalent (same bus); use either one for daisy-chaining.
+- Follower port (Windows / Linux): COM5 /
 - Leader port (Windows / Linux):
 
 ## Cameras
