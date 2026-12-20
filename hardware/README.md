@@ -32,10 +32,29 @@ Check the gear ratios against your kit and the LeRobot SO-101 docs. The leader a
 
 ## Print settings (Bambu Lab X2D)
 
-| Part | Material | Layer height | Infill | Supports | Notes |
-|------|----------|--------------|--------|----------|-------|
-| | | | | | |
+Base settings, used for all arm parts (follower and leader) unless a row below says otherwise:
+
+| Setting | Value |
+|---------|-------|
+| Printer / nozzle | Bambu Lab X2D, 0.4 mm |
+| Filament | PETG, matte grey |
+| Layer height | 0.2 mm |
+| Walls | 2 loops |
+| Top / bottom shells | 5 / 3 layers, monotonic |
+| Sparse infill | 15 %, grid |
+| Supports | Tree supports, with a 0 mm top Z distance and 0 mm interface spacing (2 top interface layers, rectilinear) |
+| Orientation | As the STLs are laid out upstream |
+
+**Why PETG:** it's tougher and handles heat better than PLA, which helps around the servos, since the 12 V follower servos warm up under load. The colour doesn't matter for function.
+
+**Zero-gap supports:** a 0 mm top Z distance only releases cleanly if the support interface is a different material from the part, such as PLA under PETG (they don't bond). With PETG on PETG, the supports fuse to the part.
+
+### Per-part notes
+
+| Part | Changes from the base settings | Result / notes |
+|------|-------------------------------|----------------|
+| | | |
 
 ## Bill of materials / extras
 
-- Screw kit M2/M3, heat-set inserts, washers and nuts, cable ties (see the vault note `04 Projects/SO-ARM101.md`)
+- Screw kit M2/M3, heat-set inserts, washers and nuts, cable ties (see the vault note `03 Projects/SO-ARM101.md`)
