@@ -38,7 +38,9 @@ A URDF of the arm will be simulated in Isaac Lab.
 
 ## Project notes
 The planning notes live in the Obsidian vault, at a local path:
-- `04 Projects/SO-ARM101.md`: print list, components, goals
-- `07 Wiki/Robotics.md`: roadmap and tools
+- `03 Projects/SO-ARM101.md`: print list, components, goals
+- `06 Wiki/Robotics.md`: roadmap and tools
+
+The vault has its own `CLAUDE.md` with editing rules: Claude may only write in the Wiki folder unless asked.
 
 Some vault notes are in Swedish. The vault is for plans and ideas; this repo is for code, configs and technical docs.
