@@ -1,4 +1,4 @@
-﻿# Hardware
+# Hardware
 
 Upstream STLs and BOM: https://github.com/TheRobotStudio/SO-ARM100 (SO-101 folder). Link to them here; don't copy them.
 
