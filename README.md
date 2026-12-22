@@ -56,3 +56,7 @@ SO-ARM101/
 ```
 
 Not in git: datasets (they go to the Hugging Face Hub), checkpoints, outputs, wandb runs.
+
+## License
+
+[Apache-2.0](LICENSE). LeRobot and the SO-ARM101 design are separate upstream projects with their own licenses.
