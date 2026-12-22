@@ -11,8 +11,10 @@ lerobot-calibrate --robot.type=so101_follower --robot.port=<follower port> --rob
 lerobot-calibrate --teleop.type=so101_leader --teleop.port=<leader port> --teleop.id=leader
 ```
 
-- Hold every joint near the middle of its range and press Enter, then move every joint except `wrist_roll` to both end stops and press Enter again.
-- **Check the saved ranges.** The first follower run recorded `shoulder_pan` as 2043–2049, because the base was hardly moved. LeRobot only rejects a joint that didn't move at all, so it saved this without a warning. After redoing it, the four arm joints span about 2200–2600 steps (193–228°) on both arms, out of 4096 per turn.
+- Hold every joint in the middle of its range, including `wrist_roll`, and press Enter. Then move every joint except `wrist_roll` to both end stops and press Enter again.
+- **Set `wrist_roll` carefully at the first Enter.** With the gripper pointing straight forward, the moving jaw is on top and the wrist camera is to the side. LeRobot takes this position as zero and ignores the end stops for this joint, so it gives no warning if it is wrong. The follower was first calibrated about 90° off, which showed up as a 90° difference between the arms in the same pose. Fix: measured both end stops (336° apart) and set the follower's `wrist_roll` homing offset to the midpoint, from -726 to -1729, in the motor and the JSON.
+- Before the first teleoperation, compare the joint readings of both arms in the same pose. After the fix, all six joints agreed within about 8°.
+- **Check the saved ranges.** The first follower run recorded `shoulder_pan` as 2043–2049, because the base was hardly moved. LeRobot only rejects a joint that didn't move at all, so it saved this without a warning. After redoing it, the four arm joints span about 2200–2600 steps (193–221°) on both arms, out of 4096 per turn.
 - To redo a calibration, run the same command and type `c` at the prompt. Pressing only Enter keeps the old values.
 
 ## 2026-12-20 Servo IDs set (Windows)
