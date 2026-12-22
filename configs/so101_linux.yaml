@@ -1,0 +1,28 @@
+# Arms and cameras on the Linux laptop. Works with lerobot-teleoperate, lerobot-record
+# and scripts/check_setup.py through --config_path. Replace the paths with your own:
+#   ls /dev/serial/by-id /dev/v4l/by-id
+robot:
+  type: so101_follower
+  id: follower
+  port: /dev/serial/by-id/usb-1a86_USB_Single_Serial_5C85010102-if00
+  cameras:
+    top:
+      type: opencv
+      index_or_path: /dev/v4l/by-id/usb-046d_C922_Pro_Stream_Webcam_07B6715F-video-index0
+      width: 640
+      height: 480
+      fps: 30
+      fourcc: MJPG
+    wrist: # mounted on its side, so the image is rotated; width and height are after rotation
+      type: opencv
+      index_or_path: /dev/v4l/by-id/usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-video-index0
+      width: 480
+      height: 640
+      fps: 30
+      fourcc: MJPG
+      rotation: 90
+teleop:
+  type: so101_leader
+  id: leader
+  port: /dev/serial/by-id/usb-1a86_USB_Single_Serial_5C85009782-if00
+display_data: true

@@ -28,7 +28,7 @@ Check the gear ratios against your kit and the LeRobot SO-101 docs. The leader a
 | Camera | Role | Notes |
 |--------|------|-------|
 | Logitech C922 Pro Stream | top-down view | |
-| InnoMaker 1080p USB UVC, 121° | wrist (planned) | built-in mic, could be used for voice commands |
+| InnoMaker 1080p USB UVC, 121° | wrist | built-in mic, could be used for voice commands |
 
 ## Print settings (Bambu Lab X2D)
 

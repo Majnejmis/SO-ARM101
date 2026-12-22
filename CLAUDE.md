@@ -13,7 +13,7 @@ Each fact has one home. Link to it instead of repeating it.
 |------|----------|
 | `README.md` | Front page: what it is, demo, current status, how to reproduce it, planned layout |
 | `hardware/README.md` | Servos, gear ratios, power, ports, cameras, print settings, BOM |
-| `docs/setup-log.md` | Dated setup steps, decisions and gotchas, newest first |
+| `docs/setup-log.md` | Dated setup steps, decisions and gotchas, newest first. A few short bullets per entry: what was done and what a reader needs to know, not how a problem was debugged |
 | `CLAUDE.md` | How to work in this repo |
 
 Create a folder or file when it has real content, not before. The planned layout is in `README.md`.

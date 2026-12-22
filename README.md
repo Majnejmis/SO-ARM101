@@ -11,12 +11,24 @@ My SO-ARM101 robot arm build: teleoperation and imitation learning with [LeRobot
 | Print and assemble both arms | Done |
 | Set servo IDs | Done ([setup log](docs/setup-log.md)) |
 | Calibrate both arms | Done ([setup log](docs/setup-log.md)) |
-| Teleoperation (without cameras) | Done ([setup log](docs/setup-log.md)) |
-| Cameras (wrist and top-down) | **In progress** |
+| Teleoperation with wrist and top-down cameras | Done ([setup log](docs/setup-log.md)) |
+| Permanent mount for the top-down camera | **In progress** |
 | Record demonstrations and train a first policy | Next |
 | Tablet streaming, voice commands, Isaac Lab simulation, LeKiwi | Planned |
 
 Hardware details and print settings are in [hardware/README.md](hardware/README.md).
+
+## Usage
+
+Needs LeRobot (tested with 0.7.2) and two calibrated arms, see the [setup log](docs/setup-log.md). Change the ports and camera paths in `configs/so101_linux.yaml` to your own, and put both arms in the same pose.
+
+```bash
+# Check voltage, calibration, pose and cameras. Doesn't move the arms.
+python scripts/check_setup.py --config_path=configs/so101_linux.yaml
+
+# Teleoperate with live camera views. Ctrl+C stops it and the arm goes limp, so hold it.
+lerobot-teleoperate --config_path=configs/so101_linux.yaml
+```
 
 ## Planned structure
 
