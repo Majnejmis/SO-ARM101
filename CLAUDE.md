@@ -37,7 +37,11 @@ A URDF of the arm will be simulated in Isaac Lab.
 - Line endings are LF (see `.gitattributes`). Code must work on both Windows and Linux, so use `pathlib` and don't hardcode serial ports.
 
 ## Project notes
-The planning notes live in the Obsidian vault, at a local path:
+The planning notes live in the Obsidian vault:
+- Windows: a local path
+- Linux: a local path
+
+Notes in the vault:
 - `03 Projects/SO-ARM101.md`: print list, components, goals
 - `06 Wiki/Robotics.md`: roadmap and tools
 
