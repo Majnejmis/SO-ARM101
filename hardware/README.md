@@ -20,8 +20,8 @@ Check the gear ratios against your kit and the LeRobot SO-101 docs. The leader a
   - Leader: 7.4 V servos, powered by the **5 V** supply
 - Driver board: Seeed Studio Bus Servo Driver Board for XIAO v1.0. USB mode needs the front 2-pin jumper cap on and the back solder bridge closed. No XIAO module is plugged in.
 - The two 3-pin connectors on each servo are equivalent (same bus); use either one for daisy-chaining.
-- Follower port (Windows / Linux): COM5 /
-- Leader port (Windows / Linux): COM6 /
+- Follower port (Windows / Linux): COM5 / `/dev/serial/by-id/usb-1a86_USB_Single_Serial_5C85010102-if00`
+- Leader port (Windows / Linux): COM6 / `/dev/serial/by-id/usb-1a86_USB_Single_Serial_5C85009782-if00`
 
 ## Cameras
 
