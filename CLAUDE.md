@@ -2,9 +2,9 @@
 
 A leader/follower SO-ARM101 robot arm: teleoperation and imitation learning with LeRobot, aimed at retail-store tasks (sorting objects, moving them to another location). Later: camera streaming to a tablet, voice commands, simulation in Isaac Lab, and moving the arm onto a LeKiwi mobile base (Raspberry Pi 5).
 
-The repo is private for now and will be made public. It has two readers, and every change should serve both:
+The repo has two kinds of readers, and every change should serve both:
 - **Someone reproducing the build**, with basic robotics knowledge: can they follow the steps and get the same result?
-- **An employer**: can they quickly see what works, what was hard, and why it was built this way?
+- **Someone reviewing the work**: can they quickly see what works, what was hard, and why it was built this way?
 
 ## Where information lives
 Each fact has one home. Link to it instead of repeating it.
@@ -59,7 +59,7 @@ When a change affects what the project can do or how it is set up, update the ma
 - LeKiwi: https://github.com/SIGRobotics-UIUC/LeKiwi
 
 ## Privacy
-This repo will be public, and so will its git history. Never commit personal information: names, email addresses, usernames in file paths, personal or career plans, network names, tokens, or photos and videos that show private details.
+Treat this repo and its git history as public. Never commit personal information: names, email addresses, usernames in file paths, personal or career plans, network names, tokens, or photos and videos that show private details.
 - Before each commit, check the staged diff and the commit author. Commit with the GitHub `noreply` address.
 - Write paths relative to the repo or with `~`, never with a username.
 - Machine-specific and personal notes go in `CLAUDE.local.md`, which is gitignored. It holds the location of the planning notes; each machine needs its own copy.

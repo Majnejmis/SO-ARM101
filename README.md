@@ -38,6 +38,20 @@ python scripts/check_setup.py --config_path=configs/so101_linux.yaml
 
 # Teleoperate with live camera views. Ctrl+C stops it and the arm goes limp, so hold it.
 lerobot-teleoperate --config_path=configs/so101_linux.yaml
+
+# Record 5 demonstrations. Right arrow: end the episode or the reset time. Left arrow: redo. Esc: stop.
+lerobot-record --config_path=configs/so101_linux.yaml \
+  --dataset.repo_id=local/milk-shelf-test \
+  --dataset.single_task="Put the milk carton on the shelf" \
+  --dataset.num_episodes=5 --dataset.episode_time_s=60 --dataset.reset_time_s=30 \
+  --dataset.push_to_hub=false
+
+# Replay one. The arm moves by itself, so start from the recorded pose and keep clear.
+# LeRobot adds a timestamp to the dataset name; see ~/.cache/huggingface/lerobot/local
+lerobot-replay \
+  --robot.type=so101_follower --robot.id=follower --robot.port=<follower port> \
+  --robot.max_relative_target=20.0 \
+  --dataset.repo_id=local/milk-shelf-test_<timestamp> --dataset.episode=0
 ```
 
 ## Planned structure

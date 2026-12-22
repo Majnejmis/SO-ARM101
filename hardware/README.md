@@ -32,7 +32,7 @@ Check the gear ratios against your kit and the LeRobot SO-101 docs. The leader a
 
 ## Print settings (Bambu Lab X2D)
 
-Base settings, used for all arm parts (follower and leader) unless a row below says otherwise:
+Base settings, used for all arm parts (follower and leader):
 
 | Setting | Value |
 |---------|-------|
@@ -50,12 +50,6 @@ Base settings, used for all arm parts (follower and leader) unless a row below s
 
 **Zero-gap supports:** PETG and PLA don't bond, so the PLA interface peels off cleanly even with no gap, and the supported surfaces come out smooth. A 0 mm gap only works with a different interface material: PETG on PETG would fuse to the part.
 
-### Per-part notes
-
-| Part | Changes from the base settings | Result / notes |
-|------|-------------------------------|----------------|
-| | | |
-
 ## Bill of materials / extras
 
-- Screw kit M2/M3, heat-set inserts, washers and nuts, cable ties (see the vault note `03 Projects/SO-ARM101.md`)
+- Screw kit M2/M3, heat-set inserts, washers and nuts, cable ties
