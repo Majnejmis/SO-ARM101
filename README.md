@@ -2,6 +2,10 @@
 
 My SO-ARM101 robot arm build: teleoperation and imitation learning with [LeRobot](https://github.com/huggingface/lerobot), wrist and top-down cameras, voice commands, and simulation in Isaac Lab. Next step: putting the arm on a [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) mobile base.
 
+![The follower arm picks up a small milk carton and places it on a box](docs/media/milk_replay.webp)
+
+*The follower replays a demonstration recorded by teleoperation. The movement is recorded, not a trained policy; training is next.*
+
 ## Status
 
 *Updated 2026-12-22*
