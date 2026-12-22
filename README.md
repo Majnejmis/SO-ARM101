@@ -1,6 +1,6 @@
 # SO-ARM101
 
-My SO-ARM101 robot arm build: teleoperation and imitation learning with [LeRobot](https://github.com/huggingface/lerobot), wrist and top-down cameras, voice commands, and simulation in Isaac Lab. Next step: putting the arm on a [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) mobile base.
+A leader/follower SO-ARM101 robot arm that I built and run with [LeRobot](https://github.com/huggingface/lerobot). It currently does teleoperation with two cameras, and records and replays demonstrations. Next, I'm training it to put products on a shelf.
 
 ![The follower arm picks up a small milk carton and places it on a box](docs/media/milk_replay.webp)
 
@@ -24,7 +24,7 @@ My SO-ARM101 robot arm build: teleoperation and imitation learning with [LeRobot
 | Train an ACT policy and measure its success rate over 20 trials | Planned |
 | Tidy the cabling: USB hub, and zip ties for the wrist camera cable | Planned |
 | Sort cubes by colour | Planned |
-| Tablet streaming, voice commands, Isaac Lab simulation, LeKiwi | Planned |
+| Tablet streaming, voice commands, Isaac Lab simulation, [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) mobile base | Planned |
 
 Hardware details and print settings are in [hardware/README.md](hardware/README.md).
 
