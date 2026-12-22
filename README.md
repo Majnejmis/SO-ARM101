@@ -2,7 +2,21 @@
 
 My SO-ARM101 robot arm build: teleoperation and imitation learning with [LeRobot](https://github.com/huggingface/lerobot), wrist and top-down cameras, voice commands, and simulation in Isaac Lab. Next step: putting the arm on a [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) mobile base.
 
-**Status:** printing parts.
+## Status
+
+*Updated 2026-12-22*
+
+| Step | State |
+|------|-------|
+| Print and assemble both arms | Done |
+| Set servo IDs | Done ([setup log](docs/setup-log.md)) |
+| Calibrate both arms | **In progress** |
+| Teleoperation | Next |
+| Cameras (wrist and top-down) | Planned |
+| Record demonstrations and train a first policy | Planned |
+| Tablet streaming, voice commands, Isaac Lab simulation, LeKiwi | Planned |
+
+Hardware details and print settings are in [hardware/README.md](hardware/README.md).
 
 ## Planned structure
 
