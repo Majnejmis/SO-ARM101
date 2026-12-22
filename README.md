@@ -11,9 +11,9 @@ My SO-ARM101 robot arm build: teleoperation and imitation learning with [LeRobot
 | Print and assemble both arms | Done |
 | Set servo IDs | Done ([setup log](docs/setup-log.md)) |
 | Calibrate both arms | Done ([setup log](docs/setup-log.md)) |
-| Teleoperation | **In progress** |
-| Cameras (wrist and top-down) | Next |
-| Record demonstrations and train a first policy | Planned |
+| Teleoperation (without cameras) | Done ([setup log](docs/setup-log.md)) |
+| Cameras (wrist and top-down) | **In progress** |
+| Record demonstrations and train a first policy | Next |
 | Tablet streaming, voice commands, Isaac Lab simulation, LeKiwi | Planned |
 
 Hardware details and print settings are in [hardware/README.md](hardware/README.md).

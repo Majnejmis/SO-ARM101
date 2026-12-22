@@ -2,6 +2,21 @@
 
 Dated notes on setup steps, decisions and gotchas. Newest first.
 
+## 2026-12-22 First teleoperation (Linux)
+
+The follower follows the leader, without cameras. Same LeRobot version as the calibration below.
+
+```bash
+lerobot-teleoperate \
+  --robot.type=so101_follower --robot.port=<follower port> --robot.id=follower \
+  --robot.max_relative_target=10.0 \
+  --teleop.type=so101_leader --teleop.port=<leader port> --teleop.id=leader
+```
+
+- Put both arms in the same pose first: the follower moves to match the leader as soon as the program starts.
+- `max_relative_target=10.0` keeps each target within 10° of the follower's current position, as a precaution for the first run.
+- On `Ctrl+C` the motors go limp and the arm drops, so hold it.
+
 ## 2026-12-22 Both arms calibrated (Linux)
 
 LeRobot 0.7.2 from source, commit `7b8becc36`. Results are backed up in `calibration/`. Ports are in [hardware/README.md](../hardware/README.md).
