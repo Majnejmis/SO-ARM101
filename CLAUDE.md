@@ -23,7 +23,7 @@ Create a folder or file when it has real content, not before. The planned layout
 - **Back claims with evidence:** a video, a command, a config, or a measured result. For policies, give the task, number of demonstrations, number of trials and success rate, including failures.
 - **Explain decisions:** what was chosen, the alternative, and why. Real problems and their fixes are worth documenting.
 - **Make steps reproducible:** exact commands, the OS they were run on, versions, and what success looks like. Test commands before documenting them.
-- **Credit upstream:** make clear what comes from LeRobot, TheRobotStudio or Seeed, and what was built here.
+- **Credit upstream:** make clear what comes from LeRobot, TheRobotStudio or Seeed, and what I built myself.
 - **Keep it short:** plain English, no marketing language, no generic robotics background. Link to upstream docs instead.
 
 ### Keep the README status current
@@ -41,7 +41,7 @@ When a change affects what the project can do or how it is set up, update the ma
 
 ## Technical conventions
 - LeRobot is a **dependency**, installed from a source checkout outside this repo. Don't copy its source here. Its API changes between versions, so read the installed code before relying on docs or memory, and record the version or commit that a documented procedure was tested with.
-- Our own code goes in `src/so_arm/`, entry points in `scripts/`, our own CAD in `hardware/`. Link to upstream STLs and docs; don't copy them.
+- My own code goes in `src/so_arm/`, entry points in `scripts/`, my own CAD in `hardware/`. Link to upstream STLs and docs; don't copy them.
 - Environments: conda env `lerobot` for LeRobot work, and a separate one for Isaac Lab when that work starts. Never install into `base`.
 - Code must work on both Windows and Linux (the laptop dual-boots, and the repo is synced through GitHub). Use `pathlib` and LF line endings, and don't hardcode serial ports. On Linux, use `/dev/serial/by-id/` and `/dev/v4l/by-id/` paths.
 - The GPU is an RTX 3070 Laptop with 8 GB VRAM. Take that into account when choosing policies and batch sizes.

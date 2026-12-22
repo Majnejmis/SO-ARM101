@@ -49,12 +49,12 @@ SO-ARM101/
 ├── CLAUDE.md            # context for Claude Code
 ├── README.md
 ├── environment.yml      # conda env export (lerobot)
-├── pyproject.toml       # our own package; lerobot as a dependency
+├── pyproject.toml       # my own package; lerobot as a dependency
 ├── hardware/            # BOM, print settings, servo IDs, wiring, camera mounts
 ├── calibration/         # backups of LeRobot calibration JSONs
 ├── configs/             # robot/camera/teleop configs
 ├── scripts/             # teleop, record, train, eval entry points
-├── src/so_arm/          # our own code: voice commands, camera streaming, ...
+├── src/so_arm/          # my own code: voice commands, camera streaming, ...
 ├── description/         # URDF + meshes (based on TheRobotStudio's SO-101 URDF)
 ├── sim/                 # Isaac Lab tasks and environments
 ├── lekiwi/              # mobile-base specifics (Pi 5 setup, base config)
