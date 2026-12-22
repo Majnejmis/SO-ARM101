@@ -13,12 +13,12 @@ My SO-ARM101 robot arm build: teleoperation and imitation learning with [LeRobot
 | Calibrate both arms | Done ([setup log](docs/setup-log.md)) |
 | Teleoperation with wrist and top-down cameras | Done ([setup log](docs/setup-log.md)) |
 | Record 5 test demonstrations (milk carton onto a box) | Done |
-| Replay a recorded demonstration | **Next** |
+| Replay a recorded demonstration on the follower | Done |
 | Print and mount the top-down camera arm | **Next** |
 | Print a [compliant gripper](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/Compliant_Gripper) in TPU 95A HF | Planned |
 | Record about 50 demonstrations: milk carton onto a shelf | Planned |
 | Train an ACT policy and measure its success rate over 20 trials | Planned |
-| Tidy the cabling with a USB hub | Planned |
+| Tidy the cabling: USB hub, and zip ties for the wrist camera cable | Planned |
 | Sort cubes by colour | Planned |
 | Tablet streaming, voice commands, Isaac Lab simulation, LeKiwi | Planned |
 
