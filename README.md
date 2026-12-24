@@ -70,7 +70,7 @@ SO-ARM101/
 ├── calibration/         # backups of LeRobot calibration JSONs
 ├── configs/             # robot/camera/teleop configs
 ├── scripts/             # teleop, record, train, eval entry points
-├── src/so_arm/          # my own code: voice commands, camera streaming, ...
+├── src/so_arm/          # voice commands, camera streaming, ...
 ├── description/         # URDF + meshes (based on TheRobotStudio's SO-101 URDF)
 ├── sim/                 # MuJoCo scenes first, Isaac Lab tasks later
 ├── lekiwi/              # mobile-base specifics (Pi 5 setup, base config)

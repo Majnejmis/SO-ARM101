@@ -27,4 +27,7 @@ lerobot-calibrate --teleop.type=so101_leader --teleop.port=<leader port> --teleo
 - Any follower servo can take any ID, since all six are identical (1/345). Leader servos must match their joint's gear ratio (see `hardware/README.md`).
 - The 7.4 V leader servos run on 5 V: 7.4 V is their maximum voltage. At 5 V they have less torque, which is fine for an arm that is moved by hand.
 - On Windows, each driver board keeps its own COM number whichever USB port it's in, because the USB-serial chip reports a unique serial number. On Linux, use `/dev/serial/by-id/...` instead of `ttyACM*`, whose numbers depend on plug-in order.
-- The Seeed "Bus Servo Driver Board for XIAO" is not a Waveshare board. USB mode needs the front 2-pin jumper cap on and the back solder bridge closed.
+
+## 2026-12-19 Printer delivery
+
+- Bambu Lab X2D Combo printer was received. Time to print the arms.
