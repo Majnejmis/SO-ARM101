@@ -8,7 +8,7 @@ A leader/follower SO-ARM101 robot arm that I built and run with [LeRobot](https:
 
 ## Status
 
-*Updated 2026-12-22*
+*Updated 2026-12-23*
 
 | Step | State |
 |------|-------|
@@ -24,7 +24,9 @@ A leader/follower SO-ARM101 robot arm that I built and run with [LeRobot](https:
 | Train an ACT policy and measure its success rate over 20 trials | Planned |
 | Tidy the cabling: USB hub, and zip ties for the wrist camera cable | Planned |
 | Sort cubes by colour | Planned |
-| Tablet streaming, voice commands, Isaac Lab simulation, [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) mobile base | Planned |
+| Simulate the [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) mobile base in MuJoCo with [lekiwi_ros2](https://github.com/adityakamath/lekiwi_ros2), including a model of my apartment | Planned |
+| Tablet streaming, voice commands, LeKiwi hardware | Planned |
+| Isaac Lab simulation | Later, after MuJoCo |
 
 Hardware details and print settings are in [hardware/README.md](hardware/README.md).
 
@@ -70,7 +72,7 @@ SO-ARM101/
 ├── scripts/             # teleop, record, train, eval entry points
 ├── src/so_arm/          # my own code: voice commands, camera streaming, ...
 ├── description/         # URDF + meshes (based on TheRobotStudio's SO-101 URDF)
-├── sim/                 # Isaac Lab tasks and environments
+├── sim/                 # MuJoCo scenes first, Isaac Lab tasks later
 ├── lekiwi/              # mobile-base specifics (Pi 5 setup, base config)
 └── docs/                # setup notes, decisions, gotchas
 ```
