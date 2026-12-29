@@ -1,6 +1,6 @@
 # SO-ARM101
 
-A leader/follower SO-ARM101 robot arm that I built and run with [LeRobot](https://github.com/huggingface/lerobot). It currently does teleoperation with two cameras, and records and replays demonstrations. Next, I'm training it to put products on a shelf.
+A leader/follower SO-ARM101 robot arm that I built and run with [LeRobot](https://github.com/huggingface/lerobot). It currently does teleoperation with two cameras, and records and replays demonstrations. Next, I'm training it to put printed fruit in a basket, and then products on a shelf.
 
 ![The follower arm picks up a small milk carton and places it on a box](docs/media/milk_replay.webp)
 
@@ -8,7 +8,7 @@ A leader/follower SO-ARM101 robot arm that I built and run with [LeRobot](https:
 
 ## Status
 
-*Updated 2026-12-22*
+*Updated 2026-12-29*
 
 | Step | State |
 |------|-------|
@@ -18,10 +18,12 @@ A leader/follower SO-ARM101 robot arm that I built and run with [LeRobot](https:
 | Teleoperation with wrist and top-down cameras | Done ([setup log](docs/setup-log.md)) |
 | Record 5 test demonstrations (milk carton onto a box) | Done |
 | Replay a recorded demonstration on the follower | Done |
-| Print and mount the top-down camera arm | **Next** |
+| Print and mount the top-down camera arm | Done |
+| Record 50 demonstrations: one printed fruit into a basket | **Next** |
+| Train an ACT policy on the fruit task and measure its success rate over 20 trials | Planned |
 | Print a [compliant gripper](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/Compliant_Gripper) in TPU 95A HF | Planned |
-| Record about 50 demonstrations: milk carton onto a shelf | Planned |
-| Train an ACT policy and measure its success rate over 20 trials | Planned |
+| Same steps for a shelf task: milk carton onto a shelf | Planned |
+| Pick the fruit named in an instruction, with a language-conditioned policy | Planned |
 | Tidy the cabling: USB hub, and zip ties for the wrist camera cable | Planned |
 | Sort cubes by colour | Planned |
 | Tablet streaming, voice commands, Isaac Lab simulation, [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) mobile base | Planned |
@@ -33,6 +35,9 @@ Hardware details and print settings are in [hardware/README.md](hardware/README.
 Needs LeRobot (tested with 0.7.2) and two calibrated arms, see the [setup log](docs/setup-log.md). Change the ports and camera paths in `configs/so101_linux.yaml` to your own, and put both arms in the same pose.
 
 ```bash
+# Show the cameras live, to check the framing. The arms can be off.
+python scripts/view_cameras.py --config_path=configs/so101_linux.yaml
+
 # Check voltage, calibration, pose and cameras. Doesn't move the arms.
 python scripts/check_setup.py --config_path=configs/so101_linux.yaml
 

@@ -2,6 +2,13 @@
 
 Dated notes on setup steps, decisions and gotchas. Newest first.
 
+## 2026-12-29 Ready to train (Linux)
+
+- The top-down camera is on its printed arm. Demonstrations recorded before this can't be mixed with new ones, because the view has changed.
+- Installed the training dependency with `pip install -e ".[accelerate-dep]"` in the LeRobot checkout. The `training` extra also installs Trackio, which needs `orjson`; its latest version (3.13.0) has unpatched critical flaws. Train with `--trackio.enable=false` instead.
+- Added `scripts/view_cameras.py`, which shows both cameras live without the arms.
+- First task is one fruit into a basket instead of the shelf: it has fewer ways to fail, so it is a simpler first test of recording, training and evaluation.
+
 ## 2026-12-22 Teleoperation with cameras (Linux)
 
 - Teleoperation works with the wrist and top-down cameras at 640x480 and 30 fps. All settings are in `configs/so101_linux.yaml`.
