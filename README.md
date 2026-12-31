@@ -46,23 +46,37 @@ python scripts/check_setup.py --config_path=configs/so101_linux.yaml
 lerobot-teleoperate --config_path=configs/so101_linux.yaml
 
 # Record. Right arrow: end the episode or the reset time. Left arrow: redo. Esc: stop.
-lerobot-record --config_path=configs/so101_linux.yaml \
-  --dataset.repo_id=local/apple-basket --dataset.no_stamp=true \
+lerobot-record \
+  --config_path=configs/so101_linux.yaml \
+  --dataset.repo_id=local/apple-basket \
+  --dataset.no_stamp=true \
   --dataset.single_task="Pick up the apple and place it in the basket" \
-  --dataset.num_episodes=50 --dataset.episode_time_s=30 --dataset.reset_time_s=60 \
+  --dataset.num_episodes=50 \
+  --dataset.episode_time_s=30 \
+  --dataset.reset_time_s=60 \
   --dataset.push_to_hub=false
 
 # Train
-lerobot-train --dataset.repo_id=local/apple-basket \
-  --policy.type=act --policy.device=cuda --policy.push_to_hub=false \
-  --trackio.enable=false --batch_size=8 --steps=25000 --save_freq=5000 \
-  --output_dir=outputs/train/act_apple --job_name=act_apple
+lerobot-train \
+  --dataset.repo_id=local/apple-basket \
+  --policy.type=act \
+  --policy.device=cuda \
+  --policy.push_to_hub=false \
+  --trackio.enable=false \
+  --batch_size=8 \
+  --steps=25000 \
+  --save_freq=5000 \
+  --output_dir=outputs/train/act_apple \
+  --job_name=act_apple
 
 # Run the policy for 30 s. The arm moves by itself, so keep clear.
-lerobot-rollout --strategy.type=base --config_path=configs/so101_linux.yaml \
+lerobot-rollout \
+  --strategy.type=base \
+  --config_path=configs/so101_linux.yaml \
   --policy.path=outputs/train/act_apple/checkpoints/last/pretrained_model \
   --robot.max_relative_target=20.0 \
-  --task="Pick up the apple and place it in the basket" --duration=30
+  --task="Pick up the apple and place it in the basket" \
+  --duration=30
 ```
 
 Servos, power and print settings are in [hardware/README.md](hardware/README.md).
