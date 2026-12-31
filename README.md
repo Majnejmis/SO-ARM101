@@ -17,7 +17,9 @@ A leader/follower [SO-ARM101](https://github.com/TheRobotStudio/SO-ARM100) robot
 | Fit a [compliant gripper](https://github.com/Vector-Wangel/XLeRobot/blob/main/hardware/SO101_soft_fin.stl) (XLeRobot, TPU) for a better grip | **Next**: printed, not fitted yet |
 | Pick the fruit named in an instruction | Planned |
 | Put a milk carton on a shelf; sort cubes by colour | Planned |
-| Tablet streaming, voice commands, Isaac Lab simulation, [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) mobile base | Planned |
+| Simulate the [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) mobile base in MuJoCo with [lekiwi_ros2](https://github.com/adityakamath/lekiwi_ros2), including a model of my apartment | Planned |
+| Tablet streaming, voice commands, LeKiwi hardware | Planned |
+| Isaac Lab simulation | Later, after MuJoCo |
 
 ## Results
 
