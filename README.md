@@ -1,92 +1,68 @@
 # SO-ARM101
 
-A leader/follower SO-ARM101 robot arm that I built and run with [LeRobot](https://github.com/huggingface/lerobot). It currently does teleoperation with two cameras, and records and replays demonstrations. A trained policy also puts a printed apple in a basket by itself, but not reliably yet: 8 of 19 trials at best. Next: a softer gripper, then choosing the fruit named in an instruction, and later products on a shelf.
+A leader/follower [SO-ARM101](https://github.com/TheRobotStudio/SO-ARM100) robot arm that I built and run with [LeRobot](https://github.com/huggingface/lerobot). I teach it tasks by demonstrating them with the leader arm, aiming at retail-store work such as sorting products and putting them on shelves.
 
 ![The follower arm picks up a printed apple and puts it in a basket](docs/media/apple_policy.webp)
 
-*A trained policy (ACT, 80 demonstrations) controls the arm by itself, shown at normal speed. This is a successful run, filmed after a test where it worked in 6 of 19 trials, see [Status](#status).*
+*A trained policy (ACT, 80 demonstrations) controls the arm by itself, at normal speed. This is a successful run; most attempts still fail, see [Results](#results).*
 
 ## Status
 
-*Updated 2026-12-30*
+*Updated 2026-12-31*
 
 | Step | State |
 |------|-------|
-| Print and assemble both arms | Done |
-| Set servo IDs | Done ([setup log](docs/setup-log.md)) |
-| Calibrate both arms | Done ([setup log](docs/setup-log.md)) |
-| Teleoperation with wrist and top-down cameras | Done ([setup log](docs/setup-log.md)) |
-| Record 5 test demonstrations (milk carton onto a box) | Done |
-| Replay a recorded demonstration on the follower | Done ([video](docs/media/milk_replay.webp)) |
-| Print and mount the top-down camera arm | Done |
-| Record 50 demonstrations: one printed fruit into a basket | Done |
-| Train an ACT policy on the fruit task | Done ([setup log](docs/setup-log.md)) |
-| Run the policy on the follower and measure its success rate | Done: 8 of 19 trials ([setup log](docs/setup-log.md)) |
-| Add 30 demonstrations where it misses, retrain and test again | Done: 6 of 19 trials, no improvement ([setup log](docs/setup-log.md)) |
-| Fit a [compliant gripper](https://github.com/Vector-Wangel/XLeRobot/blob/main/hardware/SO101_soft_fin.stl) (XLeRobot, TPU 95A HF) | **Next**: printed, not fitted yet |
-| Same steps for a shelf task: milk carton onto a shelf | Planned |
-| Pick the fruit named in an instruction, with a language-conditioned policy | Planned |
-| Tidy the cabling: USB hub, and zip ties for the wrist camera cable | Planned |
-| Sort cubes by colour | Planned |
+| Build, calibrate and teleoperate with two cameras | Done ([setup](docs/setup.md)) |
+| Record demonstrations and train a policy: apple into a basket | Done, but not reliable: 8 of 19 trials at best |
+| Fit a [compliant gripper](https://github.com/Vector-Wangel/XLeRobot/blob/main/hardware/SO101_soft_fin.stl) (XLeRobot, TPU) for a better grip | **Next**: printed, not fitted yet |
+| Pick the fruit named in an instruction | Planned |
+| Put a milk carton on a shelf; sort cubes by colour | Planned |
 | Tablet streaming, voice commands, Isaac Lab simulation, [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) mobile base | Planned |
 
-Hardware details and print settings are in [hardware/README.md](hardware/README.md).
+## Results
+
+Task: pick up a printed apple from different places on the table and put it in a basket. The policy is ACT, trained on an RTX 3070 Laptop (8 GB). Both tests used roughly the same 19 apple positions.
+
+| Demonstrations | Training | Apple right of the basket | Apple below the basket | Total |
+|---|---|---|---|---|
+| 50 | 25,000 steps, 1 h 52 min | 6 of 12 | 2 of 7 | **8 of 19** |
+| 80 | 40,000 steps, 2 h 50 min | 6 of 12 | 0 of 7 | **6 of 19** |
+
+The 30 extra demonstrations, mostly below the basket, didn't raise the success rate. With this few trials, 8 and 6 are not clearly different.
+
+- **Below the basket, it aims wrong:** typically by about 3 cm, estimated from the joint angles. Training longer didn't improve this.
+- **To the right, it usually aims well enough but fails to grip or hold the apple.** That's why the softer gripper is next.
+- **Lesson:** 80 demonstrations were too few for an area this large. Next time I'll start with a smaller area and widen it once it works.
 
 ## Usage
 
-Needs LeRobot (tested with 0.7.2) and two calibrated arms, see the [setup log](docs/setup-log.md). Change the ports and camera paths in `configs/so101_linux.yaml` to your own, and put both arms in the same pose.
+Follow the [setup guide](docs/setup.md) first. Then put both arms in the same pose and run these from the repo:
 
 ```bash
-# Show the cameras live, to check the framing. The arms can be off.
-python scripts/view_cameras.py --config_path=configs/so101_linux.yaml
-
 # Check voltage, calibration, pose and cameras. Doesn't move the arms.
 python scripts/check_setup.py --config_path=configs/so101_linux.yaml
 
-# If motors stop answering: shows which ones drop out while you move the cables. The arm goes limp.
-python scripts/watch_motors.py --config_path=configs/so101_linux.yaml
-
-# Teleoperate with live camera views. Ctrl+C stops it and the arm goes limp, so hold it.
+# Teleoperate. Ctrl+C stops it and the arm goes limp, so hold it.
 lerobot-teleoperate --config_path=configs/so101_linux.yaml
 
-# Record 5 demonstrations. Right arrow: end the episode or the reset time. Left arrow: redo. Esc: stop.
+# Record. Right arrow: end the episode or the reset time. Left arrow: redo. Esc: stop.
 lerobot-record --config_path=configs/so101_linux.yaml \
-  --dataset.repo_id=local/milk-shelf-test \
-  --dataset.single_task="Put the milk carton on the shelf" \
-  --dataset.num_episodes=5 --dataset.episode_time_s=60 --dataset.reset_time_s=30 \
+  --dataset.repo_id=local/apple-basket --dataset.no_stamp=true \
+  --dataset.single_task="Pick up the apple and place it in the basket" \
+  --dataset.num_episodes=50 --dataset.episode_time_s=30 --dataset.reset_time_s=60 \
   --dataset.push_to_hub=false
 
-# Replay one. The arm moves by itself, so start from the recorded pose and keep clear.
-# LeRobot adds a timestamp to the dataset name; see ~/.cache/huggingface/lerobot/local
-lerobot-replay \
-  --robot.type=so101_follower --robot.id=follower --robot.port=<follower port> \
+# Train
+lerobot-train --dataset.repo_id=local/apple-basket \
+  --policy.type=act --policy.device=cuda --policy.push_to_hub=false \
+  --trackio.enable=false --batch_size=8 --steps=25000 --save_freq=5000 \
+  --output_dir=outputs/train/act_apple --job_name=act_apple
+
+# Run the policy for 30 s. The arm moves by itself, so keep clear.
+lerobot-rollout --strategy.type=base --config_path=configs/so101_linux.yaml \
+  --policy.path=outputs/train/act_apple/checkpoints/last/pretrained_model \
   --robot.max_relative_target=20.0 \
-  --dataset.repo_id=local/milk-shelf-test_<timestamp> --dataset.episode=0
+  --task="Pick up the apple and place it in the basket" --duration=30
 ```
 
-## Planned structure
-
-Folders are created when their first real file exists.
-
-```
-SO-ARM101/
-├── CLAUDE.md            # context for Claude Code
-├── README.md
-├── environment.yml      # conda env export (lerobot)
-├── pyproject.toml       # my own package; lerobot as a dependency
-├── hardware/            # BOM, print settings, servo IDs, wiring, camera mounts
-├── calibration/         # backups of LeRobot calibration JSONs
-├── configs/             # robot/camera/teleop configs
-├── scripts/             # teleop, record, train, eval entry points
-├── src/so_arm/          # my own code: voice commands, camera streaming, ...
-├── description/         # URDF + meshes (based on TheRobotStudio's SO-101 URDF)
-├── sim/                 # Isaac Lab tasks and environments
-├── lekiwi/              # mobile-base specifics (Pi 5 setup, base config)
-└── docs/                # setup notes, decisions, gotchas
-```
-
-Not in git: datasets (they go to the Hugging Face Hub), checkpoints, outputs, wandb runs.
-
-## License
-
-[Apache-2.0](LICENSE). LeRobot and the SO-ARM101 design are separate upstream projects with their own licenses.
+Servos, power and print settings are in [hardware/README.md](hardware/README.md).

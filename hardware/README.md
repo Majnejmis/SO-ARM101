@@ -1,10 +1,10 @@
 # Hardware
 
-Upstream STLs and BOM: https://github.com/TheRobotStudio/SO-ARM100 (SO-101 folder). Link to them here; don't copy them.
+STLs and parts list: [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100) (SO-101 folder). I also used M2/M3 screws, heat-set inserts, washers, nuts and cable ties.
 
 ## Servos (Feetech STS3215)
 
-Check the gear ratios against your kit and the LeRobot SO-101 docs. The leader arm uses a different gear ratio at each joint, so **label every servo** once its ID is set.
+The leader uses different gear ratios, so **label every servo** once its ID is set. Follower servos are all the same.
 
 | ID | Joint         | Follower | Leader |
 |----|---------------|----------|--------|
@@ -15,24 +15,19 @@ Check the gear ratios against your kit and the LeRobot SO-101 docs. The leader a
 | 5  | wrist_roll    | 1/345    | 1/147  |
 | 6  | gripper       | 1/345    | 1/147  |
 
-- Kit: Seeed AI Arm Servo Motor Kit Pro
-  - Follower: 12 V servos, powered by the **12 V** supply
-  - Leader: 7.4 V servos, powered by the **5 V** supply
-- Driver board: Seeed Studio Bus Servo Driver Board for XIAO v1.0. USB mode needs the front 2-pin jumper cap on and the back solder bridge closed. No XIAO module is plugged in.
-- The two 3-pin connectors on each servo are equivalent (same bus); use either one for daisy-chaining.
-- Follower port (Windows / Linux): COM5 / `/dev/serial/by-id/usb-1a86_USB_Single_Serial_5C85010102-if00`
-- Leader port (Windows / Linux): COM6 / `/dev/serial/by-id/usb-1a86_USB_Single_Serial_5C85009782-if00`
+- **Kit:** Seeed AI Arm Servo Motor Kit Pro
+- **Power:** the follower has 12 V servos on a **12 V** supply. The leader has 7.4 V servos on a **5 V** supply. Never connect 12 V to the leader: 7.4 V is its maximum.
+- **Driver boards:** Seeed Bus Servo Driver Board for XIAO v1.0, without a XIAO module. USB mode needs the front 2-pin jumper cap on and the back solder bridge closed.
+- The two 3-pin connectors on each servo are equivalent, so use either one for daisy-chaining.
 
 ## Cameras
 
-| Camera | Role | Notes |
-|--------|------|-------|
-| Logitech C922 Pro Stream | top-down view | |
-| InnoMaker 1080p USB UVC, 121° | wrist | built-in mic, could be used for voice commands |
+- **Top-down:** Logitech C922 Pro Stream, on a printed arm
+- **Wrist:** InnoMaker 1080p USB UVC, 121°, mounted on its side (the config rotates the image)
 
 ## Print settings (Bambu Lab X2D)
 
-Base settings, used for all arm parts (follower and leader):
+Used for all parts of both arms:
 
 | Setting | Value |
 |---------|-------|
@@ -46,10 +41,6 @@ Base settings, used for all arm parts (follower and leader):
 | Support interface | PLA Basic from the aux nozzle, with a 0 mm top Z distance and 0 mm interface spacing (2 top interface layers, rectilinear) |
 | Orientation | As the STLs are laid out upstream |
 
-**Why PETG:** it's tougher and handles heat better than PLA, which helps around the servos, since the 12 V follower servos warm up under load. The colour doesn't matter for function.
+**Why PETG:** it's tougher and handles heat better than PLA, which helps around the servos, since the 12 V follower servos warm up under load.
 
 **Zero-gap supports:** PETG and PLA don't bond, so the PLA interface peels off cleanly even with no gap, and the supported surfaces come out smooth. A 0 mm gap only works with a different interface material: PETG on PETG would fuse to the part.
-
-## Bill of materials / extras
-
-- Screw kit M2/M3, heat-set inserts, washers and nuts, cable ties
