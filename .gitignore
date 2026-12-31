@@ -17,6 +17,7 @@ wandb/
 
 # Isaac / sim logs
 logs/
+MUJOCO_LOG.TXT
 
 # Editors / OS
 .vscode/
@@ -24,7 +25,8 @@ logs/
 Thumbs.db
 .DS_Store
 
-# Claude Code local settings (machine-specific paths)
+# Claude Code instructions and settings
+CLAUDE.md
 .claude/settings.local.json
 CLAUDE.local.md
 
