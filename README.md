@@ -1,14 +1,14 @@
 # SO-ARM101
 
-A leader/follower SO-ARM101 robot arm that I built and run with [LeRobot](https://github.com/huggingface/lerobot). It currently does teleoperation with two cameras, and records and replays demonstrations. Next, I'm training it to put printed fruit in a basket, and then products on a shelf.
+A leader/follower SO-ARM101 robot arm that I built and run with [LeRobot](https://github.com/huggingface/lerobot). It currently does teleoperation with two cameras, and records and replays demonstrations. A trained policy also puts a printed apple in a basket by itself, but not reliably yet: 8 of 19 trials at best. Next: a softer gripper, then choosing the fruit named in an instruction, and later products on a shelf.
 
-![The follower arm picks up a small milk carton and places it on a box](docs/media/milk_replay.webp)
+![The follower arm picks up a printed apple and puts it in a basket](docs/media/apple_policy.webp)
 
-*The follower replays a demonstration recorded by teleoperation. The movement is recorded, not a trained policy; training is next.*
+*A trained policy (ACT, 80 demonstrations) controls the arm by itself, shown at normal speed. This is a successful run, filmed after a test where it worked in 6 of 19 trials, see [Status](#status).*
 
 ## Status
 
-*Updated 2026-12-29*
+*Updated 2026-12-30*
 
 | Step | State |
 |------|-------|
@@ -17,11 +17,13 @@ A leader/follower SO-ARM101 robot arm that I built and run with [LeRobot](https:
 | Calibrate both arms | Done ([setup log](docs/setup-log.md)) |
 | Teleoperation with wrist and top-down cameras | Done ([setup log](docs/setup-log.md)) |
 | Record 5 test demonstrations (milk carton onto a box) | Done |
-| Replay a recorded demonstration on the follower | Done |
+| Replay a recorded demonstration on the follower | Done ([video](docs/media/milk_replay.webp)) |
 | Print and mount the top-down camera arm | Done |
-| Record 50 demonstrations: one printed fruit into a basket | **Next** |
-| Train an ACT policy on the fruit task and measure its success rate over 20 trials | Planned |
-| Print a [compliant gripper](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/Compliant_Gripper) in TPU 95A HF | Planned |
+| Record 50 demonstrations: one printed fruit into a basket | Done |
+| Train an ACT policy on the fruit task | Done ([setup log](docs/setup-log.md)) |
+| Run the policy on the follower and measure its success rate | Done: 8 of 19 trials ([setup log](docs/setup-log.md)) |
+| Add 30 demonstrations where it misses, retrain and test again | Done: 6 of 19 trials, no improvement ([setup log](docs/setup-log.md)) |
+| Fit a [compliant gripper](https://github.com/Vector-Wangel/XLeRobot/blob/main/hardware/SO101_soft_fin.stl) (XLeRobot, TPU 95A HF) | **Next**: printed, not fitted yet |
 | Same steps for a shelf task: milk carton onto a shelf | Planned |
 | Pick the fruit named in an instruction, with a language-conditioned policy | Planned |
 | Tidy the cabling: USB hub, and zip ties for the wrist camera cable | Planned |
@@ -40,6 +42,9 @@ python scripts/view_cameras.py --config_path=configs/so101_linux.yaml
 
 # Check voltage, calibration, pose and cameras. Doesn't move the arms.
 python scripts/check_setup.py --config_path=configs/so101_linux.yaml
+
+# If motors stop answering: shows which ones drop out while you move the cables. The arm goes limp.
+python scripts/watch_motors.py --config_path=configs/so101_linux.yaml
 
 # Teleoperate with live camera views. Ctrl+C stops it and the arm goes limp, so hold it.
 lerobot-teleoperate --config_path=configs/so101_linux.yaml

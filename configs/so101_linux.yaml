@@ -5,6 +5,7 @@ robot:
   type: so101_follower
   id: follower
   port: /dev/serial/by-id/usb-1a86_USB_Single_Serial_5C85010102-if00
+  num_read_retries: 20 # 50 ms each, so a loose contact can last about 1 s before the program stops (default: 2)
   cameras:
     top:
       type: opencv
@@ -25,4 +26,5 @@ teleop:
   type: so101_leader
   id: leader
   port: /dev/serial/by-id/usb-1a86_USB_Single_Serial_5C85009782-if00
+  num_read_retries: 20
 display_data: true
